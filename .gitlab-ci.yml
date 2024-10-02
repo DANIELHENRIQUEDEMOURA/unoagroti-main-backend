@@ -1,0 +1,19 @@
+deploy_homolog:
+    stage: deploy
+    image: node:16
+    before_script:
+        - apt update
+        - apt install -y rsync
+        - "which ssh-agent || ( apt-get install -qq openssh-client )"
+        - eval $(ssh-agent -s)
+        - ssh-add <(echo "$SSH_PRIVATE_KEY")
+        - mkdir -p ~/.ssh
+        - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+        - npm install
+    script:
+        - python3 deploy/deploy.py
+    only:
+        - homolog
+    environment:
+        name: homolog
+        url: https://homolog.dimo.com.br/tagriz-back

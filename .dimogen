@@ -1,0 +1,17 @@
+MODULE_NAME=tagri
+MODELS_PATH=src/module/tagri/model
+MODEL_TYPES_PATH=src/module/tagri/model/type
+MIGRATIONS_PATH=src/module/tagri/migrations
+REST_RESOURCES_PATH=src/module/tagri/api/v1/rest
+PERMISSAO_ENUM_PATH=src/module/tagri/enum/permissao-enum.ts
+SEEDERS_PATH=src/module/tagri/seeders
+PERMISSAO_ENUM_FRONT_PATH=../tagri-front/src/enum/permissao-enum.js
+TELAS_FRONT_PATH=../tagri-front/src/views/app-views
+SERVICES_FRONT_PATH=../tagri-front/src/services
+NAVIGATION_FRONT_PATH=../tagri-front/src/configs/NavigationConfig.js
+LOCALE_FRONT_PATH=../tagri-front/src/lang/locales/pt_BR.json
+
+#CUSTOM_RESOURCE_URL=/api/v1/rest/
+#CUSTOM_RESOURCE_AUTH_MIDDLEWARE_IMPORT=import securityHelper from \"@helper/security-helper\";
+#CUSTOM_RESOURCE_AUTH_MIDDLEWARE=securityHelper.verifyJWT
+#CUSTOM_PERMISSAO_SERVICE_PATH=/service/permissao-service
