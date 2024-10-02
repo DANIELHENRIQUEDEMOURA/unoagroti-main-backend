@@ -1,93 +1,155 @@
-# tagri
+# Instalando Docker e rodando uma imagem
 
+O Docker é necessário para rodar o projeto, para instalar no seu Linux use o [link de instalação](https://docs.docker.com/engine/installation/linux/)
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+# No fedora:
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/suportedimo/tagri.git
-git branch -M main
-git push -uf origin main
+$ sudo dnf -y install dnf-plugins-core
+$ sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+$ sudo dnf install docker-ce docker-ce-cli containerd.io docker-compose
+$
+$ sudo systemctl start docker
 ```
 
-## Integrate with your tools
+Após fazer a instalação habilite e inicie o docker, com algo parecido com:
 
-- [ ] [Set up project integrations](https://gitlab.com/suportedimo/tagri/-/settings/integrations)
+```
+$ sudo systemctl enable docker
+$ sudo systemctl start docker
 
-## Collaborate with your team
+```
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+# No ubuntu:
 
-## Test and Deploy
+```
+$ sudo apt-get remove docker docker-engine docker.io containerd runc
+$ sudo apt-get update
+$ sudo apt-get install apt-transport-https ca-certificates curl gnupg lsb-release
+$
+$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+$ echo \
+  "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
 
-Use the built-in continuous integration in GitLab.
+$ sudo apt-get update
+$ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Após fazer a instalação habilite e inicie o docker, com algo parecido com:
 
-***
+```
+$ sudo systemctl enable docker
+$ sudo systemctl start docker
 
-# Editing this README
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Para Checar a instalação do docker poderá testar:
 
-## Suggestions for a good README
+`$ sudo docker run hello-world`
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Para rodar sem sudo, basta adicionar seu usuário ao grupo docker:
 
-## Name
-Choose a self-explaining name for your project.
+```
+sudo groupadd docker && sudo gpasswd -a ${USER} docker && sudo systemctl restart docker
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Depois é só rodar na pasta raíz o:
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+`$ docker-compose up &`
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Pronto, o projeto está ok e rodando.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+Verificando os containers em execução, deste projeto é apibase
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+`$ sudo docker ps`
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Posteriormente acesse o bash do container, é algo como um ssh, porém em um container, basicamente você anexa o bash do container:
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+`$ docker exec -it apibase /bin/bash`
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Depois de anexar ao bash do container basta iniciar o node com nodemon que fica atualizando o projeto sem precisar parar e iniciar novamente o server a cada alteração do fonte, com o comando abaixo, que irá subir o projeto a partir do index.js:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+`$ ./node_modules/.bin/nodemon`
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Pronto assim poderá acessar o projeto na porta 8080, que está na configuração do arquivo `index.js`
 
-## License
-For open source projects, say how it is licensed.
+## Caso queira mais dados sobre outros componentes pode continuar a leitura, caso contrário até aqui está ok, pois o projeto já sobe uma imagem Redis, postgres e node.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### Baixe uma imagem do Redis.
+
+Há diversas imagens no [Docker Hub](https://hub.docker.com/), recomendo a utilização da imagem oficial baseada em Alpine.
+Pode ser realizada uma busca por Redis e encontrar uma imagem oficial.
+Escolhida a imagem baixe-a:
+
+`sudo docker pull redis:6.2.2-alpine`
+
+Visualizando suas imagens locais:
+
+`sudo docker images`
+
+Para Rodar o seu container:
+
+` sudo docker run -d -p 6379:6379 -i -t redis:6.2.2-alpine`
+
+Como pode imaginar `docker run` é para rodar o container, `-d` em background, `-p` publicar a porta para o host, `-i` manterá STDIN aberta sempre e `-t` alocará um pseudo TTY (TeleTYpewriter)
+
+Neste caso, estamos setando a porta 6379 mapeada na porta 6379 do container, rodando a imagem `redis:6.2.2-alpine`
+
+Verificando os containers em execução
+
+`sudo docker ps`
+
+Agora temos uma imagem do Redis rodando no docker, para testar:
+
+Instale o pacote redis, no fedora é assim:
+
+`sudo dnf install redis`
+
+Teste o cliente:
+
+```
+$ redis-cli
+
+127.0.0.1:6379>
+```
+
+Caso queira testar no modo mais raiz:
+
+```
+$ telnet 127.0.0.1 6379
+
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'
+```
+
+Testando comunicação node com o Redis:
+
+Instale o Redis client `npm install redis`
+
+```
+const redis = require("redis");
+const client = redis.createClient();
+
+client.on("error", function(error) {
+  console.error(error);
+});
+
+client.set("key", "value", redis.print);
+client.get("key", redis.print);
+
+```
+
+Rode o arquivo `node redis.js`
+
+Para encerrar o container
+
+```
+sudo docker stop [container id]
+```
+
+O ID pode ser visto no `sudo docker ps` e será algo como `5d468031bdde`
+
+That is all folks
