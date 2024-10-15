@@ -30,6 +30,17 @@ services:
             - REDIS_URL=redis://cache
         user: "node:node"
 
+    front:
+        build:
+            context: ../unoagroti-main-frontend
+        container_name: frontend
+        ports:
+            - "3000:3000"
+        environment:
+            - NODE_ENV=development
+        volumes:
+               - ../unoagroti-main-frontend:/usr/src/app
+
     redis:
         image: redis
         deploy:
@@ -57,4 +68,5 @@ services:
 
 volumes:
     api-tagri-back-node-modules:
+    api-tagri-front-node-modules:
     db-dev-data:

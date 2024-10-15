@@ -11,8 +11,6 @@ services:
         build: .
         depends_on:
             - redis
-        links:
-            - redis
         restart: "always"
         command: bash -c "pm2-runtime start ecosystem.config.js"
         tty: true
@@ -25,10 +23,25 @@ services:
         volumes:
             - ./src:/usr/src/app/src
             - api-tagri-back-node-modules:/usr/src/app/node_modules
-
         environment:
             - REDIS_URL=redis://cache
             - BASE_URL=/tagri
+        working_dir: /usr/src/app
+
+    front:
+        build:
+            context: ../unoagroti-main-frontend
+        container_name: frontend
+        ports:
+            #para modo desenvolvimento,mudar a porta para '- "3000:3000"'
+            - "3000:80"
+        environment:
+            - NODE_ENV=production
+        # adicionar para modo desenvolvimento
+        #volumes:
+        #       - ../unoagroti-main-frontend:/usr/src/app
+        #environment:
+        #      - NODE_ENV=development
 
     redis:
         image: redis
@@ -48,3 +61,4 @@ services:
 
 volumes:
     api-tagri-back-node-modules:
+    api-tagri-front-node-modules:
