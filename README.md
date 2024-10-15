@@ -57,6 +57,7 @@ sudo groupadd docker && sudo gpasswd -a ${USER} docker && sudo systemctl restart
 
 Depois é só rodar na pasta raíz o:
 
+`$ docker-compose build &`
 `$ docker-compose up &`
 
 Pronto, o projeto está ok e rodando.
@@ -72,6 +73,8 @@ Posteriormente acesse o bash do container, é algo como um ssh, porém em um con
 Depois de anexar ao bash do container basta iniciar o node com nodemon que fica atualizando o projeto sem precisar parar e iniciar novamente o server a cada alteração do fonte, com o comando abaixo, que irá subir o projeto a partir do index.js:
 
 `$ ./node_modules/.bin/nodemon`
+
+No arquivo Dockerfile do repositorio unoagroti-main-frontend e docker-compose.yml deste repositorio, existem alguns comentarios explicando como faz para colocar a versao de desenvolvimento para as mudancas serem refletidas em tempo real.
 
 Pronto assim poderá acessar o projeto na porta 8080, que está na configuração do arquivo `index.js`
 
