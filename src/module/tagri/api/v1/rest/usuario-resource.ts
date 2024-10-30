@@ -113,6 +113,26 @@ routeBuilder.post(
 	},
 );
 
+routeBuilder.post(
+	router,
+	process.env.BASE_URL + "/api/v1/rest/usuario-from-login",
+	[],
+	async function (req: Request, resp: Response) {
+		let item = await model.Usuario.create({
+			...req.body,
+			senha: bcrypt.hashSync(req.body.senha, 10),
+		});
+
+		if (req.body.permissoes) {
+			item.setPermissoes(req.body.permissoes);
+		}
+
+		await item.save();
+
+		return resp.status(200).send({ success: true, id: item.id });
+	},
+);
+
 routeBuilder.put(
 	router,
 	process.env.BASE_URL + "/api/v1/rest/usuario/:id",

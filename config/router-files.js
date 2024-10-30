@@ -8,6 +8,16 @@ const filenames = {
 	 * Tagriz RPC.
 	 */
 	"tagri/api/v1/rpc": ["*"],
+
+	/**
+	 * ground-recommendation REST.
+	 */
+	"ground-recommendation/api/v1/rest": ["*"],
+
+	/**
+	 * plantshield REST.
+	 */
+	"plantshield/api/v1/rest": ["*"],
 };
 
 function toFilesList(imports, folder) {

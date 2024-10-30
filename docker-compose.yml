@@ -34,14 +34,15 @@ services:
         container_name: frontend
         ports:
             #para modo desenvolvimento,mudar a porta para '- "3000:3000"'
-            - "3000:80"
-        environment:
-            - NODE_ENV=production
-        # adicionar para modo desenvolvimento
-        #volumes:
-        #       - ../unoagroti-main-frontend:/usr/src/app
+            #- "3000:80"
+            - "3000:3000"
         #environment:
-        #      - NODE_ENV=development
+        #    - NODE_ENV=production
+        # adicionar para modo desenvolvimento
+        volumes:
+               - ../unoagroti-main-frontend:/usr/src/app
+        environment:
+              - NODE_ENV=development
 
     redis:
         image: redis

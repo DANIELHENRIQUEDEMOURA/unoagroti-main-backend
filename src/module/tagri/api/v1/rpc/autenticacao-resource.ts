@@ -16,6 +16,9 @@ routeBuilder.post(
 	process.env.BASE_URL + "/api/v1/rpc/login",
 	[],
 	async function (req: Request, resp: Response) {
+		if (! req.body.email) {
+			throw new HttpException(400, "Informe um usuário");
+		}
 		const usuario = (await model.Usuario.findOne({
 			where: {
 				email: req.body.email,
@@ -66,6 +69,10 @@ routeBuilder.post(
 	async function (req: Request, resp: Response) {
 		const { otp, login_code } = req.body;
 
+		if (! req.body.email) {
+			throw new HttpException(400, "Informe um usuário");
+		}
+
 		const usuario = (await model.Usuario.findOne({
 			where: {
 				otp_login_code: login_code,
@@ -101,7 +108,12 @@ routeBuilder.post(
 			process.env.SECRET,
 		);
 
-		return resp.status(200).json({ token_type: "Bearer", token });
+		return resp.status(200).json({
+			user_id: usuario.id,
+			token_type: "Bearer",
+			token
+		});
+
 	},
 );
 

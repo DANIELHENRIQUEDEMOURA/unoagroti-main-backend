@@ -15,6 +15,15 @@ module.exports = {
 				updatedAt: new Date(),
 			},
 		]);
+
+		await queryInterface.bulkInsert(table, [
+			{
+				id: 2,
+				descricao: "Usuario padrao",
+				createdAt: new Date(),
+				updatedAt: new Date(),
+			},
+		]);
 	},
 
 	async down(queryInterface, Sequelize) {
@@ -27,7 +36,7 @@ module.exports = {
 			table,
 			{
 				id: {
-					[Sequelize.Op.in]: [1],
+					[Sequelize.Op.in]: [1, 2],
 				},
 			},
 			{},

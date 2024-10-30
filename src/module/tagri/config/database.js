@@ -14,3 +14,8 @@ module.exports = {
 		migrationStorageTableschema: "tagri",
 	},
 };
+//para migrar os schemas localmente:
+//cd src/module/tagri
+//npx sequelize-cli db:migrate
+//para colocar os dados padroes:
+//npx sequelize-cli db:seed:all
