@@ -12,12 +12,12 @@ const filenames = {
 	/**
 	 * ground-recommendation REST.
 	 */
-	"ground-recommendation/api/v1/rest": ["*"],
+	"tagri/axes/technic/ground-recommendation": ["*"],
 
 	/**
 	 * plantshield REST.
 	 */
-	"plantshield/api/v1/rest": ["*"],
+	"tagri/axes/environment/plantshield": ["*"],
 };
 
 function toFilesList(imports, folder) {

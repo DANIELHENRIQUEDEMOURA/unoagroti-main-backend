@@ -12,7 +12,7 @@ var app = express();
  * Define os cabeçalhos em comum em todas as requisições, os quais impedem erros relacionados ao CORS policy.
  */
 app.use((_, res, next) => {
-	res.set("Access-Control-Allow-Headers", "Content-Type");
+	res.set("Access-Control-Allow-Headers", "Content-Type, authorization");
 	res.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, PATCH");
 	res.set("Access-Control-Allow-Origin", "*");
 	res.set("Access-Control-Expose-Headers", "Content-Disposition");

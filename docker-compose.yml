@@ -39,10 +39,10 @@ services:
         #environment:
         #    - NODE_ENV=production
         # adicionar para modo desenvolvimento
-        volumes:
-               - ../unoagroti-main-frontend:/usr/src/app
         environment:
               - NODE_ENV=development
+        volumes:
+               - ../unoagroti-main-frontend:/usr/src/app
 
     redis:
         image: redis
