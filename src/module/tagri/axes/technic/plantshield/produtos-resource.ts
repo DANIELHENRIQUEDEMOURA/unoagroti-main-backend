@@ -9,7 +9,7 @@ const Op = Sequelize.Op;
 
 routeBuilder.post(
     router,
-    process.env.BASE_URL + "/axes/environment/plantshield/produtos",
+    process.env.BASE_URL + "/axes/technic/plantshield/produtos",
     [
         securityHelper.verifyJWT,
     ],

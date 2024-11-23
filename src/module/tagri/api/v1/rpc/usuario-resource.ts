@@ -16,10 +16,10 @@ routeBuilder.get(
 	[securityHelper.verifyJWT],
 	async (req: Request, res: Response) => {
 		const usuario = await model.Usuario.findByPk(req.id_usuario, {
-			attributes: ["id", "nome", "email", "otp_habilitado", "otp_tipo"],
+			attributes: ["id", "nome", "email", "otp_habilitado", "otp_tipo", "senha"],
 		});
 
-		return res.status(200).json(usuario);
+		return res.status(200).send(usuario);
 	},
 );
 

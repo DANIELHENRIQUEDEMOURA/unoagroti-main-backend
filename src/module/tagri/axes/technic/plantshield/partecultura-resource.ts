@@ -7,7 +7,7 @@ const model = require("@tagri/model");
 
 routeBuilder.get(
     router,
-    process.env.BASE_URL + "/axes/environment/plantshield/culturas",
+    process.env.BASE_URL + "/axes/technic/plantshield/partecultura",
     [
         securityHelper.verifyJWT,
     ],
@@ -24,12 +24,12 @@ routeBuilder.get(
 
         let data;
         if (!req.headers.is_paginated) {
-            data = await model.PlantshieldCultures.findAll({
+            data = await model.PlantshieldCultureParts.findAll({
                 order: [["id", "desc"]],
             });
         } else {
             data = await paginate({
-                model: model.PlantshieldCultures,
+                model: model.PlantshieldCultureParts,
                 filtersDefinition,
                 page,
                 pageSize,

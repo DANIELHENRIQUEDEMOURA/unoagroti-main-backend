@@ -8,45 +8,44 @@ const model = require("@tagri/model");
 
 routeBuilder.post(
     router,
-    process.env.BASE_URL + "/axes/environment/plantshield/pragas",
+    process.env.BASE_URL + "/axes/technic/plantshield/doencas",
     [
         securityHelper.verifyJWT,
     ],
     async function (req: Request, resp: Response) {
         let data;
         if (req.body.id_parte_cultura) {
-            data = await model.PlantshieldPests.findAll({
+            data = await model.PlantshieldDiseases.findAll({
                 order: [["id", "desc"]],
                 where: {
                     id_parte_cultura: req.body.id_parte_cultura,
                 },
             });
         } else {
-            data = await model.PlantshieldPests.findAll({
+            data = await model.PlantshieldDiseases.findAll({
                 order: [["id", "desc"]],
             });
         }
-
         return resp.status(200).send(data);
     },
 );
 
 routeBuilder.post(
     router,
-    process.env.BASE_URL + "/axes/environment/plantshield/pragas/edit",
+    process.env.BASE_URL + "/axes/environment/plantshield/doencas/edit",
     [
         securityHelper.verifyJWT,
     ],
     async function (req: Request, resp: Response) {
         let id = req.body.id;
-        const praga = await model.PlantshieldPests.findByPk(id);
+        const doenca = await model.PlantshieldDiseases.findByPk(id);
 
-        if (!praga) {
+        if (!doenca) {
             throw new HttpException(404, "Doença não encontrada!");
         }
 
         await model.sequelize.transaction(async (transaction: Transaction) => {
-            await praga.update(req.body);
+            await doenca.update(req.body);
             return resp.status(200).send({ success: true });
         });
     },

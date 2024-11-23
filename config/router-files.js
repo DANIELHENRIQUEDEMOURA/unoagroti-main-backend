@@ -17,7 +17,7 @@ const filenames = {
 	/**
 	 * plantshield REST.
 	 */
-	"tagri/axes/environment/plantshield": ["*"],
+	"tagri/axes/technic/plantshield": ["*"],
 };
 
 function toFilesList(imports, folder) {

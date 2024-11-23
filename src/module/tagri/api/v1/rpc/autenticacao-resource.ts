@@ -55,7 +55,7 @@ routeBuilder.post(
 			process.env.SECRET,
 		);
 
-		return resp.status(200).json({ token_type: "Bearer", token });
+		return resp.status(200).json({ token_type: "Bearer", token, user_id: usuario.id });
 	},
 );
 
